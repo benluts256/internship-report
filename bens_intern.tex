@@ -1,0 +1,1933 @@
+\documentclass[12pt,a4paper]{report}
+
+% =========================================================================
+% CORE PACKAGES FOR QUALITY ARCHITECTURE
+% =========================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{url}
+
+% Configure professional hyperref colors
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+
+% Section formatting styles matching Victoria University metrics
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\huge\color{black}}
+  {\chaptertitlename\ \thechapter}{10pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-20pt}{20pt}
+
+\doublespacing
+
+\begin{document}
+
+% =========================================================================
+% PRELIMINARY PAGES
+% =========================================================================
+\pagenumbering{roman}
+
+% --- TITLE PAGE ---
+\begin{titlepage}
+    \thispagestyle{empty}
+    \begin{spacing}{1.0}
+    \begin{center}
+        \vspace*{0.8cm}
+        \includegraphics[width=0.18\textwidth]{vu.png}\\[0.8cm]
+        {\Large \textbf{VICTORIA UNIVERSITY}}\\[0.18cm]
+        {\normalsize \textsc{Kampala -- Uganda}}\\[0.65cm]
+        {\large \textbf{FACULTY OF SCIENCE AND TECHNOLOGY}}\\[0.12cm]
+        {\large Department of Computer Science and Software Engineering}\\[0.9cm]
+        
+        {\LARGE \textbf{INDUSTRIAL TRAINING INTERNSHIP \\REPORT}}\\[0.31cm]
+        {\large \textbf{HOSTED AT: HUMUZA DIGITAL \& MEDIA}}\\[0.18cm]
+        {\small Plot 518 Tirupati Mazima Mall, Level 3 Suite 256, Ggaba Road, Kampala}\\[0.95cm]
+        
+        {\large \textbf{PERIOD OF TRAINING: MAY 4, 2026 TO JULY 4, 2026}}\\[0.95cm]
+        
+        \textbf{BY}\\[0.22cm]
+        {\large \textbf{LUTAAYA BENON STEPHEN}}\\[0.12cm]
+        \textbf{REG. NO: VU-BSF-2407-1645-DAY}\\[0.12cm]
+        \textbf{Program: Bachelor of Software Engineering (Year 2)}\\[0.95cm]
+        
+        {\small \textit{An Industrial Training Report Submitted to the Faculty of Science and Technology in Partial Fulfillment of the Requirements for the Award of the Degree of Bachelor of Software Engineering of Victoria University Uganda}}\\[0.55cm]
+        
+        \textbf{JULY 2026}\\[0.55cm]
+        
+        \hrule width 0.72\textwidth\\[0.25cm]
+        {\small \textbf{Author Contact Information}}\\
+        {\small Email: \texttt{lutaayabenon4@gmail.com} $|$ Phone: +256 770 938 162}\\
+        {\small Portfolio: \url{https://benon-portfolio.vercel.app/}}
+    \end{center}
+    \end{spacing}
+\end{titlepage}
+
+% --- DECLARATION ---
+\chapter*{Declaration}
+\addcontentsline{toc}{chapter}{Declaration}
+I, \textbf{Lutaaya Benon Stephen}, registration number \textbf{VU-BSF-2407-1645-DAY}, hereby declare to the Faculty of Science and Technology of Victoria University Uganda that this Industrial Training Internship Report is an authentic compilation of my own field experiences, engineering tasks, and development operations executed during my placement at Humuza Digital \& Media. The technical interpretations, architectural reviews, and configurations presented within this document represent my original work and have not been concurrently or previously submitted to any higher academic institution for an award.
+
+\vspace{2.0cm}
+\begin{center}
+    \setlength{\tabcolsep}{12pt}
+    \begin{tabular}{@{}c@{}c@{}c@{}}
+        \begin{minipage}[t]{0.31\textwidth}
+            \centering
+            \includegraphics[width=4cm]{ben.jpg}\\[0.3cm]
+            \textbf{Intern}\\
+            Lutaaya Benon Stephen\\
+            Date: 16 / July / 2026
+        \end{minipage}
+        &
+        \begin{minipage}[t]{0.31\textwidth}
+            \centering
+            \includegraphics[width=4cm]{hh.jpg}\\[0.3cm]
+            \textbf{Supervisor (Humuza)}\\
+            Mr. Mugisha\\
+            Date: 16 / July / 2026
+        \end{minipage}
+        &
+        \begin{minipage}[t]{0.31\textwidth}
+            \centering
+            \includegraphics[width=4cm]{alex.jpg}\\[0.3cm]
+            \textbf{Academic Supervisor (Eng)}\\
+            Eng. Bazigu Alex\\
+            Date: 16 / July / 2026
+        \end{minipage}
+    \end{tabular}
+\end{center}
+
+
+% --- DEDICATION ---
+\chapter*{Dedication}
+\addcontentsline{toc}{chapter}{Dedication}
+I dedicate this technical milestone to my family, with special acknowledgement to my parents, whose continuous encouragement has provided the foundation for my academic endeavors. I also extend this dedication to the senior tech leads and network administrators at Humuza Digital \& Media who took their time to mentor me from abstract code configurations into production-level full-stack web-development and hardware engineering. Finally, I dedicate this work to the faculty members at Victoria University Uganda for shaping my software engineering competencies.
+
+\newpage
+
+% --- ACKNOWLEDGEMENTS ---
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+I extend my gratitude to the Almighty God for the gift of health, mental clarity, and perseverance throughout this rigorous eight-week industrial engagement.
+
+I am appreciative of the management team at Humuza Digital \& Media for opening their production servers, hardware hubs, and development units to student engineers. I owe an exceptional debt of gratitude to my field supervisor, Mr. Ahumuza Hezekiah Mugisha, for his guidance, systematic project critiques, and insistence on structural discipline in both code architecture and physical wiring configurations.
+
+I also acknowledge the Faculty of Science and Technology at Victoria University Uganda for designing this internship curriculum to ensure students remain aligned with contemporary industry practices and technological advancements. I extend special recognition to \textbf{Dr. Bbosa Ronald} (lecturer) for introducing me to \LaTeX{} typesetting during my internship, a technical skill that enabled the professional compilation and formatting of this comprehensive industrial training report. Finally, my appreciation goes to my fellow engineering trainees for their assistance during our peer code reviews, continuous server deployment runs, and collaborative troubleshooting sessions.
+
+\newpage
+
+% --- ABOUT THE AUTHOR ---
+\chapter*{About the Author}
+\addcontentsline{toc}{chapter}{About the Author}
+
+\textbf{Lutaaya Benon Stephen} is a software engineering student at Victoria University Uganda (Year 2, Bachelor of Software Engineering) with demonstrated expertise in full-stack web development, systems engineering, and network infrastructure. During his industrial training at Humuza Digital \& Media, he led the complete redesign and deployment of the ISSTA UG website, implementing responsive mobile-first architecture, secure form handling, cloud-based integrations, and production server deployments.
+
+His technical competencies span frontend development (HTML5, CSS3, JavaScript), backend systems (PHP, MySQL, WAMP stacks), cloud operations (cPanel, DNS, mail routing), and network engineering (Cisco IOS, VLAN segmentation, Ethernet termination). He is committed to continuous learning, technical excellence, and collaborative problem-solving in enterprise computing environments.
+
+\subsection*{Contact Information}
+\begin{itemize}
+    \item[\textbf{Email}:] \texttt{lutaayabenon4@gmail.com}
+    \item[\textbf{Phone}:] +256 770 938 162
+    \item[\textbf{Portfolio}:] \url{https://benon-portfolio.vercel.app/}
+    \item[\textbf{GitHub}:] \url{https://github.com/benluts256}
+    \item[\textbf{LinkedIn}:] \url{https://www.linkedin.com/in/benon-lutaaya-8687632a4/}
+\end{itemize}
+
+\newpage
+
+% --- ABSTRACT ---
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+This technical report documents the operations, systems development, and engineering deployments executed during an eight-week industrial training module at Humuza Digital \& Media from May 4, 2026, to July 4, 2026. Attached to the Projects Development and Innovations Units, the primary focus was to translate the foundational models of the Bachelor of Software Engineering curriculum into robust enterprise software configurations, cloud deployments, and secure multi-tier computer networks.
+
+The technical tasks completed span across the four layers of modern corporate computing. In frontend architecture and branding, implementations involved analyzing user interfaces, working with vector properties via AAA Logo Maker, and debugging live Document Object Models (DOM). In backend systems and database engineering, operations included initializing localized WAMP stacks, resolving server binding conflicts on port 80, normalizing tables via phpMyAdmin, and securing transactional inputs against injection vulnerabilities using structured input parameters sanitization. For cloud operations, tasks focused on Namecheap DNS configurations, MX record routing for secure webmail delivery, and production cPanel system deployments. For network infrastructure engineering, tasks involved simulating multi-departmental network topologies in Cisco Packet Tracer, navigating the Cisco IOS command-line interface, deploying VLAN segmentation to isolate logical broadcast domains, establishing Telnet remote access protocols, and implementing physical layer connections according to T568B Ethernet cable termination standards.
+
+This report documents these engineering processes day-by-day, with a full step-by-step methodology for each major system milestone, detailed visual records, and a structured analysis of system failures encountered alongside their final technical solutions. The document concludes with explicit structural recommendations aimed at aligning university training parameters with changing enterprise software trends.
+
+\newpage
+
+% --- TABLES OF CONTENT & FIGURES ---
+% Note: LaTeX requires at least two compilation passes to populate the table of contents,
+% list of figures, and list of tables correctly.
+\tableofcontents
+\newpage
+\listoffigures
+\newpage
+\listoftables
+\newpage
+
+% --- LIST OF ACRONYMS AND SYMBOLS ---
+\chapter*{List of Acronyms and Symbols}
+\addcontentsline{toc}{chapter}{List of Acronyms and Symbols}
+
+\section*{Acronyms and Symbols}
+\begin{itemize}
+    \item \textbf{API}: Application Programming Interface
+    \item \textbf{CLI}: Command-Line Interface
+    \item \textbf{CSS}: Cascading Style Sheets
+    \item \textbf{DOM}: Document Object Model
+    \item \textbf{DNS}: Domain Name System
+    \item \textbf{HTML}: HyperText Markup Language
+    \item \textbf{HTTP}: HyperText Transfer Protocol
+    \item \textbf{IDE}: Integrated Development Environment
+    \item \textbf{IOS}: Internetwork Operating System
+    \item \textbf{MX}: Mail Exchange (DNS record type)
+    \item \textbf{OWASP}: Open Web Application Security Project
+    \item \textbf{PHP}: Hypertext Preprocessor
+    \item \textbf{QR}: Quick Response (code)
+    \item \textbf{SDG}: Sustainable Development Goal
+    \item \textbf{SQL}: Structured Query Language
+    \item \textbf{UI}: User Interface
+    \item \textbf{UX}: User Experience
+    \item \textbf{VLAN}: Virtual Local Area Network
+    \item \textbf{VSLA}: Village Savings and Loan Association
+    \item \textbf{WAMP}: Windows, Apache, MySQL, PHP
+    \item \textbf{WCAG}: Web Content Accessibility Guidelines
+    \item \textbf{XSS}: Cross-Site Scripting
+\end{itemize}
+
+\newpage
+
+% =========================================================================
+% CHAPTER ONE: INTRODUCTION
+% =========================================================================
+\pagenumbering{arabic}
+\chapter{Introduction and Corporate Profile}
+
+\section{Background and Objectives of Industrial Training}
+Industrial training is a core requirement within the software engineering curriculum at Victoria University Uganda. It bridges academic software models with real-world enterprise infrastructure. The program is designed to expose students to production workflows, security metrics, continuous code deployment, and collaborative engineering environments.
+
+The strategic targets guiding this eight-week deployment include:
+\begin{itemize}
+    \item \textbf{Academic Translation}: Testing, validating, and implementing abstract software designs and relational models within active production environments.
+    \item \textbf{Technical Specialization}: Building specialized competencies in full-stack web frameworks, local server environments, database optimization, and Cisco network administration.
+    \item \textbf{Diagnostic Problem Solving}: Cultivating an engineering approach to identifying, isolating, and resolving system errors, server port conflicts, and physical infrastructure failures.
+    \item \textbf{Professional Alignment}: Adapting to enterprise communications, task tracking tools, agile engineering sprints, and technical reporting expectations.
+\end{itemize}
+
+\section{Profile of Host Organization: Humuza Digital \& Media}
+Humuza Digital \& Media is the specialized technology, systems engineering, and multimedia development division of Humuza Holdings Limited. Located at Plot 518 Tirupati Mazima Mall, Level 3 Suite 256 on Ggaba Road in Kampala, the company designs and deploys high-availability enterprise platforms, web applications, relational database systems, and telecommunications infrastructure solutions for corporate clients throughout East Africa.
+
+Humuza Digital \& Media operates a structured server staging-to-production workflow designed to minimise deployment risk and ensure consistent release quality. New application builds are first provisioned in a dedicated staging environment that mirrors the live infrastructure, including identical operating system images, database configurations, and network segmentation rules. Staging deployments are validated through functional testing, access control verification, and cross-browser UI checks before they are approved for promotion to production. This workflow enforces a clear separation between development, test, and production duties, ensuring that production systems remain stable while development iterations continue in parallel.
+
+The company’s hardware infrastructure is organised around enterprise-grade server racks, redundant power systems, and managed switching fabric. Core services run on a mix of dual-socket servers for web, database, and application hosting, supported by NAS storage arrays for backups and shared content. Internal security standards require all edge routers and firewalls to be configured with strict access control lists, stateful packet inspection, and zone-based segmentation. Firewall policies enforce least-privilege access, allowing only approved services through designated ports, while internal VLAN boundaries isolate administrative workstations from production server segments. These hardware and security controls align with Humuza Digital’s commitment to delivering resilient, professionally managed ICT services throughout the industrial training period.
+
+\subsection{Corporate Vision and Mission}
+\begin{itemize}
+    \item \textbf{Corporate Vision}: To be the premier technical hub for scalable software systems and telecommunication configurations within the region, ensuring client expectations are met through quality service and engineering innovation.
+    \item \textbf{Corporate Mission}: To consistently develop innovative, sustainable solutions and implement global standards in the marketplace while providing exceptional service, ensuring confidentiality, transparency, and operational integrity.
+\end{itemize}
+
+\subsection{Core Values and Quality Benchmarks}
+The operations at Humuza Digital \& Media are governed by five core structural pillars: Integrity, Personal Excellence, Continual Self-Improvement, Innovation, and Mutual Respect. These pillars ensure all developed systems meet secure coding parameters and reliable network connection limits.
+
+\subsection{Specialized Divisions and Units}
+The company maintains clear operational boundaries to ensure smooth system deployment across active client projects:
+\begin{itemize}
+    \item \textbf{Projects Development Manager}: Directs project life cycles, manages technical resource allocations, and coordinates engineering sprint schedules.
+    \item \textbf{Projects Development Unit}: Comprises in-house systems developers and software engineers responsible for backend programming, table normalizations, code refactoring, and frontend integration.
+    \item \textbf{Innovations Unit}: Comprises ICT and security specialists focused on modeling new system topologies, advising on server updates, and inspecting live installations for compliance.
+    \item \textbf{Support Staff Layer}: Manages logistics and administrative operations to maintain workspace efficiency during active delivery timelines.
+\end{itemize}
+
+\section{Organizational Chart of the Host Firm}
+The structural relationships, communication channels, and technical lines of responsibility within Humuza Digital \& Media are detailed in the figure below:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{80.jpg}
+    \caption{Corporate Hierarchy and Engineering Communication Channels}
+    \label{fig:global_org_chart}
+\end{figure}
+
+\section{Department of Attachment and Scope of Training}
+
+\subsection{Department Assignment}
+During the eight-week internship period, I was assigned to the \textbf{Projects Development and Innovations Unit} under Mr. Ahumuza Hezekiah Mugisha. This placement provided comprehensive exposure to full-stack development spanning frontend web architecture, backend systems engineering, and network infrastructure deployment.
+
+\subsection{Scope and Technical Domains}
+The training encompassed: (1) Frontend web architecture with HTML5, CSS3 Flexbox/Grid, and JavaScript; (2) Backend systems with WAMP stack, MySQL database design, and PHP processing; (3) Cloud operations including cPanel deployments, DNS configuration, and email routing; (4) Network infrastructure with Cisco Packet Tracer, VLAN segmentation, CLI administration, and physical cable termination.
+
+\subsection{Primary Project: ISSTA UG Website Redesign}
+The centerpiece was leading the complete redesign of the ISSTA UG website, implementing mobile-first responsive layouts, infinite-scroll galleries, frosted-glass UI effects, secure cloud-based forms, and production deployment.
+
+\subsection{Competencies Developed}
+Full-stack web development, systems administration, network engineering, security best practices, and professional communication skills.
+
+\newpage
+
+% =========================================================================
+% CHAPTER TWO: LITERATURE REVIEW
+% =========================================================================
+\chapter{Web Development and Frontend Engineering}
+
+\section{Modern Web Development Paradigms}
+
+The landscape of web development has undergone fundamental transformation over the past decade, driven by mobile device adoption and sophisticated JavaScript frameworks. Web development today encompasses multiple interconnected layers: frontend presentation, backend business logic, data persistence, and infrastructure orchestration.
+
+According to Fowler and Lewis (2014), the evolution toward microservices and decoupled architectures reflects an industry shift away from monolithic application structures. This paradigm change is evident in migration from server-rendered PHP backends toward lean, performant static site architectures augmented with client-side JavaScript interactivity, aligning with modern best practices emphasizing separation of concerns and enhanced frontend performance.
+
+\section{Responsive Design: Principles and Implementation}
+
+Responsive web design, introduced by Ethan Marcotte (2010), prescribes a fluid, proportional approach to layout construction whereby HTML markup, CSS styling, and JavaScript behavior adapt dynamically to varying viewport dimensions. The principle of mobile-first design (Wroblewski, 2009) mandates architecting for constrained mobile viewports first, then progressively enhancing for larger displays. This reflects market realities: mobile devices account for approximately 60-70\% of global web traffic.
+
+Implementing responsive design requires fluid grid systems using percentage-based dimensions, flexible media assets using CSS \texttt{max-width: 100\%}, and media queries applying layout modifications at specific viewport thresholds (mobile: 320-767px, tablet: 768-1024px, desktop: 1024px+).
+
+\section{UI/UX Principles and Modern Interface Design}
+
+User Interface (UI) and User Experience (UX) design represent complementary disciplines. UI design focuses on visual hierarchy, typography, color psychology, and interactive components. UX design encompasses user research, information architecture, accessibility compliance, and usability testing.
+
+Effective UI design employs visual hierarchy principles to guide user attention. Nielsen and Norman (2000) emphasize that users typically scan content in F-shaped or Z-shaped patterns. Modern web applications increasingly employ sticky navigation headers, persistent UI elements, and sophisticated interactive effects to enhance user engagement and maintain contextual orientation.
+
+Frosted-glass morphism (semi-transparent, blurred backgrounds with depth effects) represents an emerging aesthetic in modern UI design, creating visual layering without complex rendering overhead through efficient CSS \texttt{backdrop-filter} properties.
+
+\section{Modern Frontend Technology Stack}
+
+\subsection{HTML5 Semantic Markup}
+HTML5 introduced semantic elements (\texttt{<header>}, \texttt{<nav>}, \texttt{<main>}, \texttt{<article>}, \texttt{<section>}, \texttt{<footer>}) enhancing machine readability and code comprehension. Semantic markup facilitates accessibility compliance by enabling assistive technologies to construct accurate document structure models.
+
+\subsection{CSS3 Stylesheet Architecture}
+CSS3 introduced Flexbox (\texttt{display: flex}) for one-dimensional layout optimization and CSS Grid (\texttt{display: grid}) for two-dimensional layout control. Modern CSS facilitates performant animations through GPU-accelerated properties (\texttt{transform}, \texttt{opacity}) avoiding expensive layout recalculations, enabling smooth 60fps animations on mobile devices.
+
+\subsection{JavaScript and Client-Side Interactivity}
+Vanilla JavaScript (without framework abstraction) remains foundational for client-side interactivity. Modern JavaScript (ES6+) provides sophisticated features including arrow functions, destructuring assignment, and async/await patterns. Form validation represents critical JavaScript responsibility, protecting against invalid data submission while enhancing user guidance through real-time validation feedback.
+
+\section{Backend Architecture and Data Handling}
+
+\subsection{Transition from Monolithic to Decoupled Architectures}
+Traditional monolithic web applications couple frontend rendering with backend business logic within a single runtime (exemplified by PHP-based systems rendering server-side HTML). This architecture introduces dependencies and scalability constraints: backend failures impact frontend availability, server-side rendering introduces latency overhead, and scaling requires replicating entire monolithic stacks.
+
+Modern decoupled architectures separate concerns into independent layers. Static site generation deployments serve pre-rendered HTML/CSS/JavaScript through CDNs. Backend services handle business logic independently, communicated through HTTP APIs or serverless functions. This decoupling enables independent scaling, deployment flexibility, and simplified maintenance.
+
+\subsection{Data Security and Form Handling}
+Form submission handling requires careful attention to security principles. OWASP vulnerabilities include injection attacks, cross-site scripting (XSS), and cross-site request forgery (CSRF). Secure form handling practices include: input validation ensuring submitted data conforms to expected formats; parameterized queries preventing SQL injection; output encoding preventing XSS; CSRF tokens validating state-changing operations.
+
+Modern serverless cloud form handlers (FormSubmit, Formspree) abstract these security complexities by providing pre-configured endpoints with built-in validation and email routing capabilities.
+
+\section{Accessibility and Inclusive Design}
+
+Web accessibility (a11y) ensures experiences remain functional for individuals with diverse abilities. WCAG 2.1, published by W3C, establishes testable criteria across four principles: Perceivable, Operable, Understandable, and Robust.
+
+Semantic HTML markup, proper heading hierarchy, and descriptive link text enable screen readers to construct accurate document models. Alternative text for images ensures visual information remains accessible. Keyboard navigation support enables users with motor disabilities to navigate effectively.
+
+WCAG 2.1 Level AA conformance mandates minimum color contrast ratios of 4.5:1 for normal text and 3:1 for large text (18pt+), ensuring readability for users with color vision deficiency.
+
+\section{Agile Development Methodology in Web Projects}
+
+Agile development methodologies emphasize iterative delivery, continuous feedback integration, and adaptive planning. Scrum framework organizes development into time-boxed sprints, with daily standups facilitating communication, sprint reviews enabling stakeholder feedback, and retrospectives driving process improvement.
+
+For web projects, Agile accommodates rapid feedback cycles inherent to frontend development, enabling designers and developers to incorporate user testing feedback into subsequent sprint iterations. Version control systems and CI/CD pipelines automate testing and deployment, reducing deployment friction and enabling rapid iteration.
+
+\section{Network Infrastructure Fundamentals: LAN/VLAN and Cabling Standards}
+
+Local Area Network (LAN) design remains a foundational element of enterprise ICT environments. A LAN is a bounded network connecting devices within a single physical location, enabling high-speed data exchange, resource sharing, and low-latency collaboration. Modern corporate LANs frequently combine physical switching fabrics with logical segmentation to improve traffic control, security, and operational performance.
+
+Virtual Local Area Networks (VLANs) are logical LAN partitions created at Layer 2 to isolate traffic, reduce broadcast domains, and enforce departmental segmentation without requiring separate physical cabling. IEEE 802.1Q is the industry standard for VLAN tagging. It inserts a 4-byte tag into Ethernet frames, carrying the VLAN identifier (VID) and priority bits while preserving the original source and destination addresses. In a typical enterprise switch configuration, user workstations connect to access ports assigned to a specific VLAN, while switch-to-switch or switch-to-router uplinks are configured as 802.1Q trunks. Trunk links carry multiple VLANs simultaneously, with each frame tagged by its VLAN ID. The native VLAN remains untagged by default to preserve backward compatibility for legacy devices, while all other VLAN traffic uses explicit 802.1Q frame encapsulation.
+
+Standard cabling practices are equally important for reliable LAN operation. Category 5e or Category 6 unshielded twisted-pair (UTP) cable is terminated using the T568B wiring scheme for consistency with modern enterprise installations. The T568B pinout assigns:
+- Pin 1: white/orange
+- Pin 2: orange
+- Pin 3: white/green
+- Pin 4: blue
+- Pin 5: white/blue
+- Pin 6: green
+- Pin 7: white/brown
+- Pin 8: brown
+
+T568B is widely adopted for horizontal cabling and patch-panel termination because it optimizes pair twisting for 100BASE-TX and Gigabit Ethernet, minimizes near-end crosstalk, and maintains interoperability across vendor equipment. Proper termination requires preserving the cable twist as close as possible to the connector, maintaining pair integrity, and verifying continuity with a cable tester to confirm correct pin-to-pin wiring and absence of miswires, opens, or shorts.
+
+Together, disciplined LAN/VLAN architecture and T568B cabling standards provide the stable physical and logical foundation essential for secure, scalable enterprise networks. These standards support Humuza Digital’s network segmentation practices and ensure that production systems are isolated, managed, and maintained with predictable performance characteristics.
+
+\section*{Literature Review Conclusion}
+\addcontentsline{toc}{section}{Literature Review Conclusion}
+
+Contemporary web development represents convergence of sophisticated technical practices, design methodologies, and architectural paradigms. Responsive design ensures functional experiences across device categories. Modern UI/UX principles guide user attention and engagement. Decoupled architectures separate frontend and backend concerns. Security-conscious form handling protects organizational data. Accessibility practices ensure inclusive experiences. Agile methodologies enable rapid iteration.
+
+This literature foundation directly informs practical work in Chapter Three, where theoretical principles were applied to the ISSTA UG website redesign—implementing responsive mobile-first layouts, modernizing frontend architecture, enhancing interactive UI elements, and integrating secure form handling solutions.
+
+\section*{Chapter Two References}
+
+\begin{itemize}
+    \item Fowler, M., \& Lewis, J. (2014). Microservices. \textit{martinfowler.com}
+    \item Marcotte, E. (2010). Responsive Web Design. \textit{A List Apart}, 306
+    \item Nielsen, J., \& Norman, D. A. (2000). Web Usability. New Riders Publishing
+    \item Wroblewski, L. (2009). Mobile First. A Book Apart
+    \item World Wide Web Consortium (W3C). (2021). Web Content Accessibility Guidelines (WCAG) 2.1
+    \item Google. (2020). Core Web Vitals. Retrieved from https://web.dev/vitals/
+    \item Sutherland, J., \& Schwaber, K. (2020). The Scrum Guide
+\end{itemize}
+
+\newpage
+
+% =========================================================================
+% CHAPTER THREE: PRACTICAL WORK AND INTERNSHIP ACTIVITIES
+% =========================================================================
+\subsection*{Day 1: Monday, May 4, 2026}
+\textbf{Activities Conducted}: Conducted an official orientation meeting with the field corporate supervisor, Mr. Ahumuza Hezekiah Mugisha. Reviewed the internal operational rules, data handling protocols, and safety standards of the Projects Development Unit. Structured the eight-week technical timeline to align with the core competencies required by Victoria University Uganda.\\
+\textbf{Skills Acquired}: Corporate communication, administrative compliance, project scope planning, and workplace safety protocols.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{1.jpg}
+        \caption{Supervisor Orientation Briefing}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{2.jpg}
+        \caption{Reviewing Workspace Parameters}
+    \end{subfigure}
+    \caption{Day 1 System Mapping and Onboarding Verification}
+    \label{fig:w1_d1}
+\end{figure}
+
+\subsection*{Day 2: Tuesday, May 5, 2026}
+\textbf{Activities Conducted}: Analyzed the architectural differences between static frontend layers and dynamic, database-driven web environments. Began mapping the data flows of existing corporate layouts. Installed and configured localized text editing suites, focusing on language configurations within Notepad++ to support code readability.\\
+\textbf{Skills Acquired}: System flow auditing, IDE configuration optimization, and basic directory layout structure mapping.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{3.jpg}
+        \caption{IDE Environment Setup}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{5.jpg}
+        \caption{Analyzing System Architectures}
+    \end{subfigure}
+    \caption{Day 2 Local Environment Configurations}
+    \label{fig:w1_d2}
+\end{figure}
+
+\subsection*{Day 3: Wednesday, May 6, 2026}
+\textbf{Activities Conducted}: Used HTTrack Website Copier to extract public domain layouts for structural analysis. Studied the decoupling of CSS layout styles from HTML content elements. Analyzed directory path rules and assets indexing methodologies across production instances.\\
+\textbf{Skills Acquired}: Code reverse engineering, structural asset mapping, and directory tree analysis.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{4.jpg}
+        \caption{HTTrack Target Path Setup}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{6.jpg}
+        \caption{Source Code Asset Extraction}
+    \end{subfigure}
+    \caption{Day 3 Site Extraction and Code Diagnostics}
+    \label{fig:w1_d3}
+\end{figure}
+
+\subsection*{Day 4: Thursday, May 7, 2026}
+\textbf{Activities Conducted}: Reviewed pre-designed theme houses to analyze current UI/UX component groupings. Practiced manual markup editing in Notepad++, focusing on asset linking and text path corrections within the index layout files.\\
+\textbf{Skills Acquired}: Interface layout evaluation, relative path binding, and syntax checking within basic markup files.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{8.jpg}
+        \caption{Inspecting Template Themes}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{7.jpg}
+        \caption{Manual Asset Path Corrections}
+    \end{subfigure}
+    \caption{Day 4 Interface Editing Workflows}
+    \label{fig:w1_d4}
+\end{figure}
+
+\subsection*{Day 5: Friday, May 8, 2026}
+\textbf{Activities Conducted}: Analyzed base web templates using asset aggregation tools like Colorlib to match corporate color systems. Compiled the weekly logbook records for submission, and participated in the unit's technical progress assessment review.\\
+\textbf{Skills Acquired}: Systematic design analysis, documentation practices, and code compilation preparation.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{9.jpg}
+        \caption{Color Schema Harmonization}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{10.jpg}
+        \caption{Weekly Progress Validation}
+    \end{subfigure}
+    \caption{Day 5 Technical Synthesis and Performance Auditing}
+    \label{fig:w1_d5}
+\end{figure}
+
+---
+
+\section{Week 2: Frontend Inspections and Web Branding}
+
+\subsection*{Day 6: Monday, May 11, 2026}
+\textbf{Activities Conducted}: Analyzed website branding frameworks across selected corporate web properties. Evaluated layout balance, header positioning, and logo integration to verify responsive behavior across varying device viewports.\\
+\textbf{Skills Acquired}: Visual interface inspection, responsive design verification, and visual asset alignment assessment.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{11.jpg}
+        \caption{Branding Layout Reviews}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{15.jpg}
+        \caption{Viewport Constraints Audit}
+    \end{subfigure}
+    \caption{Day 6 Corporate Branding and UI Alignment Checks}
+    \label{fig:w2_d6}
+\end{figure}
+
+\subsection*{Day 7: Tuesday, May 12, 2026}
+\textbf{Activities Conducted}: Audited graphic elements to identify layout defects on multi-tier portal systems. Adjusted component boundaries within local development environments to correct overflow errors affecting header components.\\
+\textbf{Skills Acquired}: Component positioning verification, layout debugging, and asset optimization.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{13.jpg}
+        \caption{Component Auditing Setup}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{14.jpg}
+        \caption{Resolving Layout Overflows}
+    \end{subfigure}
+    \caption{Day 7 Visual Interface Troubleshooting}
+    \label{fig:w2_d7}
+\end{figure}
+
+\subsection*{Day 8: Wednesday, May 13, 2026}
+\textbf{Activities Conducted}: Received technical instruction on vector property configuration using AAA Logo Maker. Generated corporate vector assets, web browser icons (favicons), and application graphics while adhering to scale and resolution standards.\\
+\textbf{Skills Acquired}: Vector asset development, favicon resolution optimization, and dimension constraint management.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{12.jpg}
+        \caption{Vector Controls Mapping}
+    \end{subfigure}
+    \hfill
+    
+    \caption{Day 8 Vector Branding Workflows}
+    \label{fig:w2_d8}
+\end{figure}
+
+\subsection*{Day 9: Thursday, May 14, 2026}
+\textbf{Activities Conducted}: Integrated custom vector graphics into experimental UI layouts. Tested layout behaviors across edge-case browser resolutions to verify vector asset scaling profiles.\\
+\textbf{Skills Acquired}: Asset cross-browser testing, embedding vector models, and performance analysis.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{18.jpg}
+        \caption{Vector Integration Testing}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{17.jpg}
+        \caption{Cross-Browser Resolution Testing}
+    \end{subfigure}
+    \caption{Day 9 High-Fidelity UI Testing and Validation}
+    \label{fig:w2_d9}
+\end{figure}
+
+\subsection*{Day 10: Friday, May 15, 2026}
+\textbf{Activities Conducted}: Used browser developer tool suites to inspect live HTML data input fields. Analyzed style inheritance dependencies and evaluated multi-media asset weights to locate performance blocks.\\
+\textbf{Skills Acquired}: DOM inspector navigation, stylesheet tracing, and rich media analysis.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{16.jpg}
+        \caption{Inspecting Active DOM Nodes}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{17.jpg}
+        \caption{Sign-Off on Weekly Technical Sprint}
+    \end{subfigure}
+    \caption{Day 10 Web Inspection and Form Audits}
+    \label{fig:w2_d10}
+\end{figure}
+
+---
+
+\section{Week 3: Graphic Assets and Multimedia Design Foundations}
+
+\subsection*{Day 11: Monday, May 18, 2026}
+\textbf{Activities Conducted}: Started the multimedia architecture and asset management module. Completed installation, licensing configurations, and cache allocation settings for the Adobe Photoshop Essentials platform.\\
+\textbf{Skills Acquired}: Software asset provisioning, workspace environment configuration, and memory cache tuning.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{19.jpg}
+        \caption{Installing Production Suites}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{18.jpg}
+        \caption{Configuring Local Workspace Profiles}
+    \end{subfigure}
+    \caption{Day 11 Production Suite Setup}
+    \label{fig:w3_d11}
+\end{figure}
+
+\subsection*{Day 12: Tuesday, May 19, 2026}
+\textbf{Activities Conducted}: Explored basic graphic engine controls, including structural file scaling, layer separations, typography mapping, and canvas grid configurations for interface construction.\\
+\textbf{Skills Acquired}: Layout canvas sizing, graphic engine layer separation, and typography positioning.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{20.jpg}
+        \caption{Layer Configuration Setup}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{21.jpg}
+        \caption{Typography Canvas Alignment}
+    \end{subfigure}
+    \caption{Day 12 Layer and Canvas Controls}
+    \label{fig:w3_d12}
+\end{figure}
+
+\subsection*{Day 13: Wednesday, May 20, 2026}
+\textbf{Activities Conducted}: Inspected web layout previews to check design boundaries. Adjusted component positions to resolve flexbox alignment faults within active UI components.\\
+\textbf{Skills Acquired}: UI verification, layout bug isolation, and manual design configuration adjustments.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{24.jpg}
+        \caption{Analyzing Live Design Previews}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{23.jpg}
+        \caption{Isolating Component Layout Faults}
+    \end{subfigure}
+    \caption{Day 13 Layout Inspection and Refactoring}
+    \label{fig:w3_d13}
+\end{figure}
+
+\subsection*{Day 14: Thursday, May 21, 2026}
+\textbf{Activities Conducted}: Practiced pixel adjustments and extracted precise hex codes using the color eyedropper tool. Created multi-layer graphic designs for web marketing banners.\\
+\textbf{Skills Acquired}: Precision color sampling, hex code extraction, and asset layout design.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{22.jpg}
+        \caption{Executing Color Sampling Loops}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{25.png}
+        \caption{Exporting Digital Web Banners}
+    \end{subfigure}
+    \caption{Day 14 Component Sizing and Color Mapping}
+    \label{fig:w3_d14}
+\end{figure}
+
+\subsection*{Day 15: Friday, May 22, 2026}
+\textbf{Activities Conducted}: Optimized high-resolution image profiles for deployment to web servers. Compiled the weekly engineering progress notes for internal project tracking review.\\
+\textbf{Skills Acquired}: Media payload compression, technical project documentation, and performance logging.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{26.jpg}
+        \caption{Image Profile Compression Processing}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{27.jpg}
+        \caption{Weekly Report Final Evaluation}
+    \end{subfigure}
+    \caption{Day 15 Optimization and Weekly Closeout}
+    \label{fig:w3_d15}
+\end{figure}
+
+---
+
+\section{Week 4: Database Design, WAMP Server Setup, and SQL Tuning}
+
+\subsection*{Day 16: Monday, May 25, 2026}
+\textbf{Activities Conducted}: Transitioned to backend architecture modules. Received a technical briefing on relational database design, focusing on structural table properties and entity integrity rules.\\
+\textbf{Skills Acquired}: Relational schema mapping, data entity definition, and indexing strategies.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{29.jpg}
+        \caption{Introduction to Database Design}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{30.jpg}
+        \caption{Data Model Entity Definitions}
+    \end{subfigure}
+    \caption{Day 16 Database Design and Architecture Mapping}
+    \label{fig:w4_d16}
+\end{figure}
+
+\subsection*{Day 17: Tuesday, May 26, 2026}
+\textbf{Activities Conducted}: Selected vector selection sets within the Adobe graphics engine. Used the marquee selection frame tool and magic wand properties to extract backgrounds from graphic components.\\
+\textbf{Skills Acquired}: Advanced image masking, edge tracing, and background isolation controls.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{31.jpeg}
+        \caption{Masking Image Selection Outlines}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{32.jpg}
+        \caption{Isolating Graphics with Magic Wand}
+    \end{subfigure}
+    \caption{Day 17 Selection Masking Workflows}
+    \label{fig:w4_d17}
+\end{figure}
+
+\subsection*{Day 18: Wednesday, May 27, 2026}
+\textbf{Activities Conducted}: Configured local backend servers by installing and initializing the WAMP stack engine. Handled initialization parameters across Apache, MySQL, and PHP components.\\
+\textbf{Skills Acquired}: Local server architecture stack provisioning, dependency management, and subsystem linking.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{28.jpg}
+        \caption{WAMP Stack Subsystem Installations}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{33.jpg}
+        \caption{Initializing Local Database Instances}
+    \end{subfigure}
+    \caption{Day 18 Local Server Stack Initialization}
+    \label{fig:w4_d18}
+\end{figure}
+
+\subsection*{Day 19: Thursday, May 28, 2026}
+\textbf{Activities Conducted}: Resolved network binding errors by mapping Apache parameters from default Port 80 to Port 8080. Verified server access via localized loopback endpoints.\\
+\textbf{Skills Acquired}: Server network port re-binding, configuration file verification, and loopback connectivity testing.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{34.jpg}
+        \caption{Apache Port Configuration Files}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{35.jpg}
+        \caption{Localhost Server Access Verification}
+    \end{subfigure}
+    \caption{Day 19 Server Port Mapping and Verification}
+    \label{fig:w4_d19}
+\end{figure}
+
+
+\subsection*{Day 20: Friday, May 29, 2026}
+\textbf{Activities Conducted}: Initialized secure developer access policies within the phpMyAdmin panel. Created dedicated testing schemas, and generated the week-end server stability reports.\\
+\textbf{Skills Acquired}: Database security profile provisioning, administrative access tracking, and system performance logging.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{36.jpg}
+        \caption{phpMyAdmin User Access Provisioning}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{37.jpg}
+        \caption{Reviewing Server Stability Metrics and security}
+    \end{subfigure}
+    \caption{Day 20 Database Initialization and Security Policies}
+    \label{fig:w4_d20}
+\end{figure}
+
+---
+
+\section{Week 5: Information Dissemination Systems and Dynamic Form Engineering}
+
+\subsection*{Day 21: Monday, June 1, 2026}
+\textbf{Activities Conducted}: Designed tracking sheets to map systems documentation parameters. Programmed relational lookup properties to connect system indexes to unique inventory data fields.\\
+\textbf{Skills Acquired}: Systems documentation mapping, tracking configuration setup, and relational index formatting.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{30.jpg}
+        \caption{Systems Documentation Indexing}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{35.jpg}
+        \caption{Data Field Validation Layouts}
+    \end{subfigure}
+    \caption{Day 21 Systems Documentation Setup}
+    \label{fig:w5_d21}
+\end{figure}
+
+\subsection*{Day 22: Tuesday, June 2, 2026}
+\textbf{Activities Conducted}: Generated matrix QR codes to link physical hardware profile documentation to centralized cloud file repositories, testing routing speeds across target connections.\\
+\textbf{Skills Acquired}: QR data routing engineering, asset hyperlink integration, and data access testing.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{38.jpg}
+        \caption{Programming QR Translation Targets}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{39.jpg}
+        \caption{Testing Routing Access Performance}
+    \end{subfigure}
+    \caption{Day 22 QR Data Routing Setup}
+    \label{fig:w5_d22}
+\end{figure}
+
+\subsection*{Day 23: Wednesday, June 3, 2026}
+\textbf{Activities Conducted}: Programmed dynamic data ingestion interfaces using structured HTML5 components. Configured frontend regex character filters to sanitize user inputs before processing transaction states.\\
+\textbf{Skills Acquired}: Frontend input pattern architecture, inline pattern validation, and form security filtering.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{41.jpg}
+        \caption{Coding HTML5 Validation Patterns}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{40.jpg}
+        \caption{Testing Frontend Input Defenses}
+    \end{subfigure}
+    \caption{Day 23 Ingestion Interface Engineering}
+    % \label{fig:w5_d23} (label removed to avoid malformed aux output)
+\end{figure}
+
+\subsection*{Day 24: Thursday, June 4, 2026}
+\textbf{Activities Conducted}: Wrote backend PHP processing scripts to accept incoming HTTP POST parameters, parsing variables into structured local arrays for storage routing.\\
+\textbf{Skills Acquired}: Backend script development, POST request payload extraction, and data array filtering.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{42.jpg}
+        \caption{Writing PHP Global Post Arrays Handler}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{43.jpg}
+        \caption{Debugging Target Server Processing Streams}
+    \end{subfigure}
+    \caption{Day 24 PHP Backend Data Handlers}
+    \label{fig:w5_d24}
+\end{figure}
+
+\subsection*{Day 25: Friday, June 5, 2026}
+\textbf{Activities Conducted}: Implemented SQL injection security layers within the database connector files using user entry escaping routines (\texttt{mysqli\_real\_escape\_string}), and ran field validation tests.\\
+\textbf{Skills Acquired}: SQL injection defense implementation, database connector tuning, and secure data logging frameworks.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{45.jpg}
+        \caption{Deploying SQL Escape Modifiers}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{46.jpg}
+        \caption{Weekly Security Sign-Off Protocol}
+    \end{subfigure}
+    \caption{Day 25 Database Injection Security Controls}
+    \label{fig:w5_d25}
+\end{figure}
+
+---
+
+\section{Week 6: Geospatial API Integration and Live Server Deployments}
+
+\subsection*{Day 26: Monday, June 8, 2026}
+\textbf{Activities Conducted}: Implemented geospatial mapping framework components by embedding map APIs using iframe containers. Tested responsive behavior across various screen dimensions to ensure layout integrity.\\
+\textbf{Skills Acquired}: Geospatial component iframe integration, responsive layout validation, and cross-origin resource management.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{48.jpg}
+        \caption{Embedding Geospatial Components}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{47.jpg}
+        \caption{Responsive Iframe Layout Tests}
+    \end{subfigure}
+    \caption{Day 26 Geospatial Component Embedding}
+    \label{fig:w6_d26}
+\end{figure}
+
+\subsection*{Day 27: Tuesday, June 9, 2026}
+\textbf{Activities Conducted}: Programmed contact form routing interfaces that integrate with PHP mail transport libraries. Configured backend email handlers to process form submissions securely.\\
+\textbf{Skills Acquired}: Communication interface programming, email gateway configuration, and transport layer validation.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{49.jpg}
+        \caption{Configuring Mail Form Transport Scripts}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{50.jpg}
+        \caption{Validating Server Target Transport Handlers}
+    \end{subfigure}
+    \caption{Day 27 Email Routing Configuration}
+    \label{fig:w6_d27}
+\end{figure}
+
+\subsection*{Day 28: Wednesday, June 10, 2026}
+\textbf{Official Leave / Authorized Day Off}: This day was designated as an official mid-term leave day for interns. No onsite activities were conducted, providing an operational pause to synchronize background server configurations and clear pending administrative tasks.\\
+\textbf{Skills Acquired}: Professional workload tracking, operational time allocation, and schedule organization.\\
+
+\subsection*{Day 29: Thursday, June 11, 2026}
+\textbf{Activities Conducted}: Deployed finalized website builds to remote production servers using cPanel file management tools. Configured directory access permissions and file privilege levels for production environments.\\
+\textbf{Skills Acquired}: Remote cPanel production server administration, directory privilege management, and deployment tracking.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{51.jpg}
+        \caption{Uploading Deployments via cPanel File Engine}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{52.jpg}
+        \caption{Configuring Production Directory Access Bounds}
+    \end{subfigure}
+    \caption{Day 29 Production Server Deployments}
+    \label{fig:w6_d29}
+\end{figure}
+
+\subsection*{Day 30: Friday, June 12, 2026}
+\textbf{Activities Conducted}: Configured DNS records and mail server settings via the Namecheap domain management console. Updated authoritative name servers and established MX routing records to direct incoming mail to designated corporate email servers.\\
+\textbf{Skills Acquired}: Domain Name Service (DNS) configuration, mail exchange (MX) record routing, and authoritative name server validation.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{53.jpg}
+        \caption{Updating Namecheap Domain Name Servers}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{27.jpg}
+        \caption{Verifying Live MX Records Connectivity}
+    \end{subfigure}
+    \caption{Day 30 DNS Record and Mail Server Integrations}
+    \label{fig:w6_d30}
+\end{figure}
+
+---
+
+\section{Week 7: Business Document Digitization and Network Simulation}
+
+\subsection*{Day 31: Monday, June 15, 2026}
+\textbf{Activities Conducted}: Built business automation components, writing ledger calculation tracking blocks and invoice layout sheets to optimize corporate documentation setups.\\
+\textbf{Skills Acquired}: Business workflow automation, spreadsheet ledger design, and template structural planning.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{56.png}
+        \caption{Structuring Business Cards}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{54.jpg}
+        \caption{Automating Invoice Form Generation}
+    \end{subfigure}
+    \caption{Day 31 Business Ledger Automation}
+    \label{fig:w7_d31}
+\end{figure}
+
+\subsection*{Day 32: Tuesday, June 16, 2026}
+\textbf{Activities Conducted}: Transferred archived system logs to local server platforms, and configured printer network parameters to allow multi-device document printing within the work unit.\\
+\textbf{Skills Acquired}: Data asset preservation, local network device mapping, and print server configuration.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{57.jpg}
+        \caption{Scanning Systems History Logbooks}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{39.jpg}
+        \caption{Mapping Shared Local Printer Nodes}
+    \end{subfigure}
+    \caption{Day 32 Shared Systems Configuration Workflows}
+    \label{fig:w7_d32}
+\end{figure}
+
+\subsection*{Day 33: Wednesday, June 17, 2026}
+\textbf{Activities Conducted}: Began the computer network infrastructure engineering segment. Opened the Cisco Packet Tracer platform to study basic terminal navigation controls and simulation configurations.\\
+\textbf{Skills Acquired}: Network simulation space setup, CLI environment initialization, and simulation tool tracking.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{58.jpg}
+        \caption{Initializing Cisco Packet Tracer Platform}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{59.jpg}
+        \caption{Studying CLI Workspace Environments}
+    \end{subfigure}
+    \caption{Day 33 Network Simulation Platform Onboarding}
+    \label{fig:w7_d33}
+\end{figure}
+
+\subsection*{Day 34: Thursday, June 18, 2026}
+\textbf{Activities Conducted}: Built network topology simulations that model corporate infrastructure. Positioned core routing devices, managed switches, and endpoint workstations onto a logical network design canvas.\\
+\textbf{Skills Acquired}: Network topology design, logical device configuration, and endpoint placement planning.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{60.jpg}
+        \caption{Mapping Global Network Core Devices}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{61.jpg}
+        \caption{Linking Terminal Workstations to Switches}
+    \end{subfigure}
+    \caption{Day 34 Network Topology Modeling}
+    \label{fig:w7_d34}
+\end{figure}
+
+\subsection*{Day 35: Friday, June 19, 2026}
+\textbf{Activities Conducted}: Implemented router access control policies via the Cisco IOS command interface. Configured encrypted administrative passwords and restricted remote access permissions to secure management functions.\\
+\textbf{Skills Acquired}: Cisco IOS command-line configuration, VTY line access control, and administrative credential security.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{62.jpg}
+        \caption{Accessing Router CLI Global Configuration Mode}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{63.jpg}
+        \caption{Committing Line Security Profiles to System Memory}
+    \end{subfigure}
+    \caption{Day 35 Cisco IOS Access Control Configurations}
+    \label{fig:w7_d35}
+\end{figure}
+
+---
+
+\section{Week 8: Cisco Switch VLAN Segmentation, Security Tuning, and Cable Engineering}
+
+\subsection*{Day 36: Monday, June 22, 2026}
+\textbf{Activities Conducted}: Configured isolated network segments by creating Virtual Local Area Networks (VLAN 10 and VLAN 20) through the switch command-line interface. This segmentation isolated broadcast domains based on departmental requirements.\\
+\textbf{Skills Acquired}: Layer 2 logical segmentation, VLAN database configuration, and broadcast domain management.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{71.jpg}
+        \caption{Executing Switch Command Line VLAN Definitions}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{64.jpg}
+        \caption{Verifying Active Logical Interface Registers}
+    \end{subfigure}
+    \caption{Day 36 Switch VLAN Segmentation Architecture}
+    \label{fig:w8_d36}
+\end{figure}
+
+\subsection*{Day 37: Tuesday, June 23, 2026}
+\textbf{Activities Conducted}: Configured switch interface ports as trunk links to transmit VLAN frames across multiple switch devices. Enabled IEEE 802.1Q frame tagging to preserve VLAN identity across inter-switch connections.\\
+\textbf{Skills Acquired}: Trunk encapsulation configuration, port mode parameter assignment, and trunking path optimization.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{65.jpg}
+        \caption{Setting Port Modes to Switchport Mode Trunk}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{66.jpg}
+        \caption{Validating Native VLAN Encapsulation Matches}
+    \end{subfigure}
+    \caption{Day 37 Trunk Port Frame Encapsulations}
+    \label{fig:w8_d37}
+\end{figure}
+
+\subsection*{Day 38: Wednesday, June 24, 2026}
+\textbf{Activities Conducted}: Provisioned logical IP address entry paths on native management interfaces, and activated Telnet terminal parameters to enable remote management of network devices from terminal consoles.\\
+\textbf{Skills Acquired}: Management VLAN configuration, Telnet protocol activation, and loop access routing controls.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{67.jpg}
+        \caption{Configuring Management Interface IP Addresses}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{68.jpg}
+        \caption{Testing Remote Terminal Access Connectivity}
+    \end{subfigure}
+    \caption{Day 38 Switch Remote Management Configuration}
+    \label{fig:w8_d38}
+\end{figure}
+
+\subsection*{Day 39: Thursday, June 25, 2026}
+\textbf{Activities Conducted}: Performed physical layer cable termination tasks. Assembled twisted-pair copper Ethernet cables into RJ45 connectors following T568B pin arrangement standards. Verified continuity using network testing equipment.\\
+\textbf{Skills Acquired}: Physical layer twisted-pair termination, precision crimping tool operation, and continuity verification testing.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{69.jpg}
+        \caption{Aligning Copper Pin Sequences to T568B Standards}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{70.jpg}
+        \caption{Testing Patch Cord Signaling Continuity}
+    \end{subfigure}
+    \caption{Day 39 Physical Layer Cable Engineering}
+    \label{fig:w8_d39}
+\end{figure}
+
+\subsection*{Day 40: Friday, June 26, 2026}
+\textbf{Activities Conducted}: Transferred active switch configuration states to persistent storage using configuration save commands. Completed comprehensive internship data backups and finalized all engineering documentation for submission.\\
+\textbf{Skills Acquired}: Device configuration persistence, system data protection, and engineering documentation finalization.\\
+\textbf{Visual Records}:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{71.jpg}
+        \caption{Saving Active Switch Configuration Profiles}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{72.jpg}
+        \caption{Final Internship Verification Signing}
+    \end{subfigure}
+    \caption{Day 40 System State Backups and Internship Closeout}
+    \label{fig:w8_d40}
+\end{figure}
+
+\newpage
+
+
+
+\section{Technical Methodologies and Deployment Implementations}
+
+\section{Overview of Task Methodologies}
+This section provides detailed technical summaries and structural guidelines for the core development tasks, configuration modifications, and engineering assemblies executed across systems during the deployment timeline.
+
+\section{Methodological Summary: Local Server Setup and Port Mapping}
+To deploy full-stack database software without disrupting background processing tasks on the host computers, a localized, port-isolated database engine framework was configured:
+
+\begin{enumerate}
+    \item \textbf{Stack Acquisition and Verification}: Obtained and validated runtime environments for Apache HTTP Server, MySQL database engine, and PHP runtime components.
+    \item \textbf{Port Isolation and Configuration}: Located and modified the Apache server configuration file (\texttt{httpd.conf}) to remap network traffic from the default Port 80 to Port 8080, resolving port binding conflicts.
+    \item \textbf{Subsystem Integration}: Initialized the WAMP management dashboard to activate all system components. Verified operational status through loopback connections to the local host endpoint: \url{http://localhost:8080/phpmyadmin}.
+\end{enumerate}
+
+\noindent\textit{Apache httpd.conf modifications:}
+\begin{verbatim}
+Listen 8080
+ServerName localhost:8080
+\end{verbatim}
+
+\section{Methodological Summary: Secure Input Fields Engineering}
+To protect local collection databases from unauthorized access and malicious code execution, input validation and data sanitization protocols were implemented across all data entry points:
+
+\begin{enumerate}
+    \item \textbf{Frontend Input Validation}: Applied HTML5 pattern attributes to enforce strict regular expression constraints on user input, preventing malformed data from reaching backend processing systems.
+    \item \textbf{SQL Injection Prevention}: Updated backend PHP scripts with string parameterization (\texttt{mysqli\_real\_escape\_string}) to neutralize SQL injection vectors before query execution.
+    \item \textbf{Query Execution with Sanitization}: Structured data entry queries using parameterized and sanitized array inputs, validating database transaction outcomes through system audit logs.
+\end{enumerate}
+
+\noindent\textit{Example PHP code implementation:}
+\begin{verbatim}
+// Filter input components to neutralize injection sequences
+$clean_user_id = mysqli_real_escape_string($db_conn, $_POST['user_id']);
+$clean_payload = mysqli_real_escape_string($db_conn, $_POST['payload']);
+\end{verbatim}
+
+\section{Methodological Summary: Switch VLAN and Security Configurations}
+To establish distinct logical network boundaries and secure corporate switch units from unauthorized remote access vectors, a systematic network deployment process was implemented via the Cisco IOS CLI:
+
+\begin{enumerate}
+    \item \textbf{Provisioned access security profiles}: Configured encrypted administrative credentials and restricted management permissions on network routing devices via the Cisco IOS command interface.
+    \item \textbf{Interface Assignment Mapping}: Allocated physical switch ports to specific logical network segments, applying both access and trunk encapsulation modes as required.
+    \item \textbf{Management Infrastructure and Remote Access}: Provisioned virtual management interfaces on the switch platform to enable secure remote administration through Telnet protocols.
+    \item \textbf{Configuration Persistence}: Saved active device configurations directly to non-volatile memory to ensure configuration integrity across power cycles.
+\end{enumerate}
+
+\noindent\textit{Example Cisco IOS configuration commands:}
+\begin{verbatim}
+Switch> enable
+Switch# configure terminal
+Switch(config)# vlan 10
+Switch(config-vlan)# name Engineering_Unit
+Switch(config-vlan)# exit
+Switch(config)# interface fastethernet 0/5
+Switch(config-if)# switchport mode access
+Switch(config-if)# switchport access vlan 10
+Switch(config-if)# exit
+Switch(config)# interface vlan 1
+Switch(config-if)# ip address 192.168.1.254 255.255.255.0
+Switch(config-if)# line vty 0 4
+Switch(config-line)# transport input telnet
+Switch(config-line)# password SecureTerminalAccess123
+Switch(config-line)# exit
+Switch# copy running-config startup-config
+\end{verbatim}
+
+\subsection{Case Study: Web Redesign and Frontend Engineering for ISSTA UG}
+\label{subsec:issta_project}
+
+\subsubsection{Project Overview \& Context}
+During the industrial training period, an opportunity emerged to design and engineer a comprehensive platform redesign for the \textit{Institute for Sustainable Socioeconomic Transformation of Africa (ISSTA UG)} (\url{https://isstaug.org}). The project objective was to modernize their web presence and construct a user-centric platform that translates complex grassroots initiatives—including agricultural cooperatives, Village Savings and Loans Associations (VSLAs), and localized Sustainable Development Goals (SDGs)—into an accessible, production-ready user experience.
+
+\subsubsection{Roles and Responsibilities}
+As the lead web designer and developer for this initiative, the core responsibilities executed included:
+\begin{itemize}
+    \item \textbf{UI/UX Architecture:} Developed modern UI layouts and user-flow wireframes that streamlined information discovery for diverse stakeholders, ensuring complex organizational operations were cleanly categorized.
+    \item \textbf{Frontend Development:} Engineered responsive, fluid web architectures optimizing layout components, navigation bars, and footer modules to ensure high-performance rendering across all desktop and mobile viewport resolutions.
+    \item \textbf{Asset \& Content Optimization:} Restructured the presentation of media galleries, localized SDG tracking layouts, and civic engagement updates to optimize load times and maintain high-fidelity visual assets.
+\end{itemize}
+
+\subsubsection{Technical Implementation \& Deliverables}
+The development workflow successfully achieved key project deliverables, structured across distinct architectural focal points as illustrated below:
+
+\begin{figure}[htbp]
+    \centering
+    % Row 1: Large Feature & Mobile UI
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{73.jpg}
+        \caption{Main Homepage \& SDG Hub Layout}
+        \label{fig:issta_hero}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{75.jpg}
+        \caption{Mobile Fluid Navigation UI}
+        \label{fig:issta_mobile}
+    \end{subfigure}
+    
+    \vspace{0.5cm}
+    
+    % Row 2: Agribusiness & Media Gallery
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{76.jpg}
+        \caption{Agribusiness \& Cooperative Modules}
+        \label{fig:issta_agri}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{77.jpg}
+        \caption{Field Operations Impact Gallery}
+        \label{fig:issta_gallery}
+    \end{subfigure}
+    
+    \caption{Architectural Layout and UI Implementation of the New ISSTA UG Platform}
+    \label{fig:issta_ui_grid}
+\end{figure}
+
+\subsubsection{Key Learning Outcomes and Skills Acquired}
+Executing this client-facing project during the internship period yielded significant professional growth and practical industry experience:
+\begin{itemize}
+    \item Developed a robust understanding of client requirement gathering and translating corporate social missions into technical specification definitions.
+    \item Mastered cross-browser compatibility testing and responsive layout refactoring for deep-nested interactive navigation.
+    \item Gained practical experience deploying optimized production assets to stand up a high-performance web home for an active non-governmental organization.
+\end{itemize}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Summary of Industrial Training Activities}
+    \label{tab:internship_activities}
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{p{3.2cm}p{4.2cm}p{5cm}p{2.5cm}}
+        \toprule
+        \textbf{Task/Problem Addressed} & \textbf{Procedure/Solution Applied} & \textbf{Tools \& Technologies Used} & \textbf{Date/Duration} \\
+        \midrule
+        Project planning and onboarding & Conducted orientation, gathered stakeholder requirements, defined project scope, and mapped information architecture for the ISSTA UG redesign. & Notepad++, browser developer tools, project planning notes, and stakeholder meetings. & Week 1 \\
+        Frontend development and branding & Designed responsive user interface layouts, refined brand assets, and optimized content presentation for mobile and desktop devices. & HTML5, CSS3, JavaScript, AAA Logo Maker, browser inspector tools. & Weeks 2--3 \\
+        Backend engineering and database setup & Configured the WAMP development stack, modeled MySQL database schema, created PHP form handlers, and secured backend data workflows. & WAMP, MySQL, phpMyAdmin, PHP, local server consoles. & Week 4 \\
+        Testing, validation and security & Performed browser compatibility tests, validated interactive workflows, enforced input sanitation, and tuned performance for multimedia content. & Browser testing tools, validation scripts, OWASP guidance, manual QA checklists. & Week 5 \\
+        Deployment and cloud integration & Published the website to production, configured DNS and MX records, and verified system stability and access. & cPanel, Namecheap DNS, FTP/file manager, email routing configurations. & Week 6 \\
+        Network engineering and simulation & Built VLAN topologies, implemented VLAN segmentation, secured switch management, and completed T568B Ethernet cable termination and validation. & Cisco Packet Tracer, Cisco IOS, managed switches, T568B cable tester. & Weeks 7--8 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\newpage
+
+% =========================================================================
+% CHAPTER FOUR: OBSERVATIONS, CHALLENGES, STRATEGIC RECOMMENDATIONS, AND CONCLUSIONS
+% =========================================================================
+\chapter{Observations, Challenges, Strategic Recommendations, and Conclusions}
+
+\section{Organizational Observations and Professional Insights}
+
+\subsection{Organizational Workflow and Project Management Practices}
+
+During the eight-week engagement at Humuza Digital \& Media, several significant observations emerged regarding organizational structure, project management workflows, and professional engineering practices.
+
+\subsubsection{Agile Sprint Organization and Iterative Delivery}
+
+The Projects Development Unit operates using structured Agile methodology with weekly sprint cycles. Each sprint begins with Monday planning sessions where the Projects Development Manager outlines the week's deliverables, resource allocations, and priorities. Daily stand-ups (15-20 minutes) enable synchronization of progress, blocker identification, and inter-team communication.
+
+This iterative approach proved highly effective for accommodating emerging technical requirements and client feedback integration. For the ISSTA UG project specifically, weekly sprint reviews with stakeholders enabled rapid iteration on UI/UX design elements, ensuring the final deliverable closely aligned with organizational mission statements.
+
+\subsubsection{Technical Communication and Code Review Practices}
+
+The organization maintains rigorous code review protocols. Before code reaches production servers, development work undergoes peer review by senior engineers, focusing on security vulnerabilities, performance implications, and architectural consistency with organizational standards.
+
+\subsubsection{Security Protocols and Data Protection}
+
+Comprehensive security awareness pervades organizational practice. All developer accounts are provisioned with principle-of-least-privilege access controls. Database credentials are centrally managed and rotated regularly. All client data is encrypted at rest and in transit.
+
+\subsection{Professional Work Environment}
+
+\subsubsection{Technical Mentorship and Knowledge Transfer}
+
+The organization places significant emphasis on intern mentorship and professional development. Senior engineers invest substantial time in explaining technical decisions, walking through complex procedures, and providing detailed feedback on engineering choices. This mentorship culture accelerated learning significantly.
+
+\subsubsection{Workspace Dynamics and Team Collaboration}
+
+The physical workspace is organized to facilitate cross-functional collaboration. Developers sit in proximity to network engineers, designers, and systems administrators, enabling quick consultations and informal knowledge sharing.
+
+\section{Technical Challenges and Resolutions}
+Several technical and operational challenges were encountered during the internship period. Each challenge was addressed through collaborative problem solving, practical experimentation, and application of professional engineering practices.
+
+\begin{itemize}
+    \item \textbf{Port conflicts and local server stability}: Resolved Apache port binding issues by remapping local development servers to nonconflicting ports, ensuring continuous WAMP stack availability without disrupting existing services.
+    \item \textbf{Form security and input validation}: Applied secure input sanitization, validation rules, and SQL escape techniques to protect backend processing workflows from injection and malformed data.
+    \item \textbf{Network configuration and VLAN management}: Built and verified Cisco Packet Tracer topologies to practice VLAN segmentation, trunking, and management interface configuration before applying concepts to a live operational environment.
+    \item \textbf{Stakeholder alignment and deployment readiness}: Coordinated with the host organization's technical team to validate deployment checklists, DNS routing changes, and production access requirements prior to publishing final website updates.
+\end{itemize}
+
+\section{University-Level Academic and Placement Constraints}
+A primary institutional challenge stemmed from administrative delays in processing and issuing verified university recommendation letters for internship placement. This administrative gap compressed the available application window, as competitive tech firms within Kampala had already reached intake capacity before students could present official validation documentation.
+
+\subsection{Technical and Professional Resolution Pathway}
+This comprehensive institutional challenge was overcome through direct professional outreach. I submitted an independent portfolio presentation of my software designs and network topology models to the Humuza Digital \& Media engineering team, which verified my technical readiness and enabled placement despite administrative delays.
+
+\section{Corporate and Operational Workspace Constraints}
+During intensive system engineering sprints, workspace availability within the physical development lab was limited due to senior engineers being deployed to remote sites for telecommunication maintenance. This temporary reduction in onsite guidance made it difficult to map internal system configurations or access production testing environments during early project phases.
+
+\subsection{Technical and Professional Resolution Pathway}
+This operational challenge was resolved by establishing a remote work arrangement. I configured secure communication channels and remote access tools that enabled continuous technical collaboration with senior engineers, maintaining code review cycles and project alignment throughout the deployment schedule.
+
+\section{Personal Technical Skill-Gap Identifications}
+The transition from academic projects to production environments highlighted initial knowledge gaps regarding server port mapping, database normalization guidelines, and low-level terminal syntax within the Cisco IOS platform. Managing dynamic database records alongside live network requirements created a steep initial learning curve.
+
+\subsection{Technical and Professional Resolution Pathway}
+This technical skill gap was addressed through structured independent study. I developed a systematic evening study program focused on system documentation, framework specifications, and network configuration references. Practical experimentation within the Cisco Packet Tracer simulation environment ensured command workflow proficiency before handling production network equipment.
+
+\newpage
+
+% =========================================================================
+% CHAPTER FIVE: CONCLUSIONS AND STRATEGIC RECOMMENDATIONS
+% =========================================================================
+\section{Conclusions}
+The eight-week industrial training deployment at Humuza Digital \& Media provided a comprehensive opportunity to bridge theoretical software engineering principles with practical enterprise computing infrastructure. This experience successfully demonstrated how integrating academic concepts with industry-standard tools produces capable systems engineers capable of addressing complex technology challenges.
+
+Participation in full-stack development, system deployments, database normalization, and network architecture provides substantial evidence that integrating technical theory with contemporary industrial infrastructure tools is essential for developing competent systems engineers.
+
+The internship also reinforced the importance of professional communication, disciplined documentation, and continuous learning in fast-paced technical environments. These lessons establish a strong foundation for future contributions to both software development and enterprise systems engineering.
+
+\section{Strategic Recommendations}
+
+\subsection{To the Management of Humuza Digital \& Media}
+\begin{itemize}
+    \item \textbf{Structured Trainee Onboarding Program}: Implement a standardized internship orientation during the first week to introduce trainees to the organization's enterprise system architectures, operational procedures, and data security protocols.
+    \item \textbf{Isolated Development Environment Infrastructure}: Provision dedicated staging servers and test databases that allow interns to safely develop and test code modifications without impacting production systems.
+\end{itemize}
+
+\subsection{To the Faculty and Coordinators of Victoria University Uganda}
+\begin{itemize}
+    \item \textbf{Expedited Placement Documentation}: Streamline internal administrative processes to distribute official university recommendation letters to students at least one trimester prior to the internship period, enabling them to secure competitive industry placements.
+    \item \textbf{Curriculum Industry Alignment}: Integrate contemporary industry tools and methodologies into the software engineering curriculum by introducing practical training modules covering server administration, cloud deployment platforms, and network simulation environments in early coursework.
+\end{itemize}
+
+\subsection{To Future Software Engineering Trainees}
+\begin{itemize}
+    \item \textbf{Commitment to Independent Technical Learning}: Approach industrial training as an active learning opportunity that requires consistent self-study, thorough documentation practices, and hands-on engagement with enterprise-grade computing tools and infrastructure.
+\end{itemize}
+
+\newpage
+
+% =========================================================================
+% APPENDICES
+% =========================================================================
+\appendix
+
+\chapter{Weekly Logbook and Work Plans}
+
+\section{Purpose and Structure}
+
+This appendix documents the structured weekly logbook entries submitted to the Projects Development Unit supervision team. Each week's logbook summarizes technical activities performed, skills acquired, milestones achieved, and ongoing challenges encountered.
+
+\subsection{Week 1: May 4--8, 2026 - Industrial Orientation and Frontend Fundamentals}
+
+\textbf{Summary}: Completed official orientation with field supervisor and reviewed organizational operational procedures. Analyzed architectural differences between static and dynamic web environments. Installed development tools and began analyzing existing web template structures.
+
+\textbf{Key Deliverables}:
+\begin{itemize}
+    \item Orientation documentation completed
+    \item Development environment configured
+    \item HTTrack website copy extraction initiated
+    \item Notepad++ text editor configured for markup editing
+\end{itemize}
+
+\textbf{Supervisor Sign-Off}: Mr. Ahumuza Hezekiah Mugisha confirmed satisfactory completion of orientation requirements and initial technical training.
+
+\subsection{Week 2: May 11--15, 2026 - Web Branding and Visual Interface Analysis}
+
+\textbf{Summary}: Analyzed website branding frameworks and responsive layout behavior. Generated custom vector assets using AAA Logo Maker. Performed browser developer tool inspections of live DOM elements.
+
+\textbf{Key Deliverables}:
+\begin{itemize}
+    \item Vector graphics suite generated
+    \item Responsive layout analysis completed
+    \item Cross-browser compatibility assessment performed
+    \item Style inheritance dependencies documented
+\end{itemize}
+
+\subsection{Week 3: May 18--22, 2026 - Adobe Photoshop and Advanced Graphics}
+
+\textbf{Summary}: Completed Adobe Photoshop Essentials configuration. Explored layer separation, typography mapping, and canvas grid controls. Practiced pixel-precision adjustments and color sampling.
+
+\textbf{Key Deliverables}:
+\begin{itemize}
+    \item Production graphics platform initialized
+    \item Multi-layer banner designs created
+    \item High-resolution image profiles optimized for web deployment
+\end{itemize}
+
+\subsection{Week 4: May 25--29, 2026 - Database Design and WAMP Stack Setup}
+
+\textbf{Summary}: Transitioned to backend architecture modules. Configured local WAMP stack with Apache, MySQL, and PHP. Resolved port binding conflicts by remapping Apache from Port 80 to Port 8080.
+
+\textbf{Key Deliverables}:
+\begin{itemize}
+    \item WAMP stack fully operational
+    \item Port conflict resolution documented
+    \item phpMyAdmin security access provisioning completed
+    \item Local database testing environment ready
+\end{itemize}
+
+\subsection{Week 5: June 1--5, 2026 - Form Engineering and Security Implementation}
+
+\textbf{Summary}: Programmed dynamic data ingestion interfaces with HTML5 validation patterns. Implemented SQL injection security layers using mysqli\_real\_escape\_string. Configured backend PHP POST data handlers.
+
+\textbf{Key Deliverables}:
+\begin{itemize}
+    \item HTML5 form validation patterns implemented
+    \item SQL injection defense mechanisms deployed
+    \item PHP backend data processing scripts completed
+    \item Security layer testing and validation performed
+\end{itemize}
+
+\subsection{Week 6: June 8--12, 2026 - Cloud Integration and Production Deployment}
+
+\textbf{Summary}: Implemented geospatial mapping components. Programmed contact form routing with PHP mail handlers. Deployed finalized builds to production servers via cPanel. Configured DNS records and MX routing via Namecheap.
+
+\textbf{Key Deliverables}:
+\begin{itemize}
+    \item Geospatial iframe components embedded
+    \item Email form handlers configured and tested
+    \item Production server deployments completed
+    \item DNS and mail routing records established
+\end{itemize}
+
+\subsection{Week 7: June 15--19, 2026 - Network Infrastructure Foundation}
+
+\textbf{Summary}: Began network infrastructure engineering. Opened Cisco Packet Tracer and studied CLI controls. Built network topology simulations. Implemented router access control policies.
+
+\textbf{Key Deliverables}:
+\begin{itemize}
+    \item Network simulation environments created
+    \item Router CLI configuration profiles established
+    \item VTY line access control implemented
+    \item Administrative password security configured
+\end{itemize}
+
+\subsection{Week 8: June 22--26, 2026 - VLAN Segmentation and Cable Engineering}
+
+\textbf{Summary}: Configured VLAN segmentation (VLAN 10, VLAN 20). Implemented trunk port encapsulation with IEEE 802.1Q frame tagging. Provisioned management interface IP addressing. Performed physical layer Ethernet cable termination. Completed internship closeout.
+
+\textbf{Key Deliverables}:
+\begin{itemize}
+    \item VLAN segmentation fully operational
+    \item Switch trunk configurations validated
+    \item Telnet management access provisioned
+    \item Physical cable termination per T568B standards completed
+    \item Configuration persistence saved to non-volatile memory
+\end{itemize}
+
+\newpage
+
+\chapter{Internship Completion Certificate and Supervisor Assessment}
+
+\section{Field Supervisor Endorsement}
+
+This appendix includes the formal internship completion letter from the host organization supervisor, confirming completion of all training requirements and professional conduct standards.
+
+\subsection*{Letter of Internship Completion}
+
+\begin{quote}
+[To be completed and signed by Mr. Ahumuza Hezekiah Mugisha, Operations \& Maintenance Manager, Humuza Digital \& Media]
+
+This letter certifies that Lutaaya Benon Stephen (Registration: VU-BSF-2407-1645-DAY) has successfully completed an eight-week industrial training internship at Humuza Digital \& Media from May 4, 2026, to July 4, 2026.
+
+During this period, the trainee demonstrated:
+\begin{itemize}
+    \item Exceptional technical competency in full-stack web development
+    \item Strong commitment to learning and professional development
+    \item Excellent collaboration and communication skills
+    \item Adherence to organizational security and quality standards
+    \item Successful project delivery on the ISSTA UG website redesign
+\end{itemize}
+
+The trainee's performance has been consistently satisfactory across all assigned technical domains.
+
+\begin{minipage}[t]{0.31\textwidth}
+            \centering
+            \includegraphics[width=4cm]{hh.jpg}\\[0.3cm]
+            \textbf{Supervisor (Humuza)}\\
+            Mr. Mugisha\\
+            Date: 16 / July / 2026
+\end{minipage}
+
+Title: Operations \& Maintenance Manager
+\end{quote}
+
+\newpage
+
+\chapter{Technical Screenshots and Deliverables}
+
+\section{ISSTA UG Website Implementation Screenshots}
+
+\subsection{Homepage and Hero Layout}
+
+The redesigned ISSTA UG homepage features a modern, responsive layout with clear visual hierarchy emphasizing the organization's mission and core initiatives. The hero section includes animated typography and optimized media assets.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{73.jpg}
+    \caption{ISSTA UG Homepage - Main Hero Section and SDG Hub}
+\end{figure}
+
+\subsection{Mobile Responsive Design}
+
+The mobile interface demonstrates the complete redesign toward mobile-first responsive architecture, ensuring full functionality and visual fidelity across all device viewports.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{75.jpg}
+    \caption{ISSTA UG - Mobile Responsive Navigation and Fluid Layout}
+\end{figure}
+
+\subsection{Agribusiness and Cooperative Modules}
+
+The platform includes dedicated sections for agricultural cooperatives and VSLA programs, with structured information hierarchies and visual asset optimization.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{76.jpg}
+    \caption{Agribusiness and Cooperative Program Modules}
+\end{figure}
+
+\subsection{Impact Gallery and Field Operations}
+
+The infinite-scroll gallery showcases field operations and project impact with optimized media assets and smooth scrolling interactions.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{77.jpg}
+    \caption{Field Operations Impact Gallery with Infinite Scroll}
+\end{figure}
+
+\subsection{Initial Website State - Pre-Redesign}
+
+The following screenshots demonstrate how the website was looking before the redesign work commenced. These serve as reference points for understanding the scope and impact of the transformation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{90.jpg}
+    \caption{Previous Website State - Before Redesign Commencement}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{81.jpeg}
+    \caption{Previous Website Layout - Before Assigned Development Tasks}
+\end{figure}
+
+\newpage
+
+\chapter{Code Samples and Configuration Snippets}
+
+\section{Frontend Implementation Examples}
+
+\subsection{HTML5 Responsive Structure}
+
+The HTML markup employs semantic elements and responsive viewport configuration:
+
+\begin{verbatim}
+<!DOCTYPE html>
+<html lang=\"en\">
+<head>
+    <meta charset=\"UTF-8\">
+    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">
+    <title>ISSTA UG - Institute for Sustainable Transformation</title>
+    <link rel=\"stylesheet\" href=\"styles.css\">
+</head>
+<body>
+    <header class="sticky-header">
+        <nav class="main-nav">
+            <ul class="nav-list">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <section class="hero">
+            <h1>Sustainable Transformation of Africa</h1>
+            <p>Empowering communities through grassroots initiatives</p>
+        </section>
+    </main>
+</body>
+</html>
+\end{verbatim}
+
+\subsection{CSS3 Flexbox Layout Implementation}
+
+Responsive layout using CSS Flexbox and media queries:
+
+\begin{verbatim}
+.main-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+@media (max-width: 768px) {
+    .nav-list {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
+\end{verbatim}
+
+\section{Backend Implementation Examples}
+
+\subsection{PHP Form Handler with Security}
+
+\begin{verbatim}
+<?php
+// Secure form data handler with input sanitization
+if (\$_SERVER[\"REQUEST_METHOD\"] === \"POST\") {
+    \$name = mysqli_real_escape_string(\$db_conn, \$_POST['name']);
+    \$email = mysqli_real_escape_string(\$db_conn, \$_POST['email']);
+    \$message = mysqli_real_escape_string(\$db_conn, \$_POST['message']);
+    
+    // Validate email format
+    if (!filter_var(\$email, FILTER_VALIDATE_EMAIL)) {
+        echo \"Invalid email address\";
+        exit;
+    }
+    
+    // Insert sanitized data into database
+    \$query = \"INSERT INTO contacts (name, email, message) VALUES 
+              ('\$name', '\$email', '\$message')\";
+    
+    if (mysqli_query(\$db_conn, \$query)) {
+        echo \"Message submitted successfully\";
+    } else {
+        echo \"Error: \" . mysqli_error(\$db_conn);
+    }
+}
+?>
+\end{verbatim}
+
+\section{Network Configuration Examples}
+
+\subsection{Cisco IOS VLAN Configuration}
+
+\begin{verbatim}
+Switch> enable
+Switch# configure terminal
+
+Switch(config)# vlan 10
+Switch(config-vlan)# name Engineering_Unit
+Switch(config-vlan)# exit
+
+Switch(config)# vlan 20
+Switch(config-vlan)# name Marketing_Unit
+Switch(config-vlan)# exit
+
+Switch(config)# interface fastethernet 0/5
+Switch(config-if)# switchport mode access
+Switch(config-if)# switchport access vlan 10
+Switch(config-if)# exit
+
+Switch(config)# interface fastethernet 0/6
+Switch(config-if)# switchport mode trunk
+Switch(config-if)# switchport trunk encapsulation dot1q
+Switch(config-if)# exit
+
+Switch(config)# interface vlan 1
+Switch(config-if)# ip address 192.168.1.254 255.255.255.0
+Switch(config-if)# no shutdown
+Switch(config-if)# exit
+
+Switch(config)# line vty 0 4
+Switch(config-line)# password SecureTerminalAccess123
+Switch(config-line)# login
+Switch(config-line)# exit
+
+Switch# copy running-config startup-config
+\end{verbatim}
+
+\section{Apache Configuration for Port Remapping}
+
+\begin{verbatim}
+# Apache httpd.conf snippet - Port remapping from 80 to 8080
+
+# Original configuration (commented out):
+# Listen 80
+
+# New configuration:
+Listen 8080
+
+<VirtualHost *:8080>
+    ServerName localhost
+    ServerAlias localhost
+    DocumentRoot \"C:/wamp64/www\"
+    
+    <Directory \"C:/wamp64/www\">
+        Options Indexes FollowSymLinks
+        AllowOverride All
+        Require all granted
+    </Directory>
+</VirtualHost>
+\end{verbatim}
+
+\newpage
+
+\chapter{Professional Development Notes}
+
+\section{Key Learning Outcomes}
+
+\subsection{Technical Skills Mastered}
+
+\begin{itemize}
+    \item Full-stack web development: HTML5, CSS3, JavaScript ES6+
+    \item Backend processing: PHP, MySQL database design, form security
+    \item Production deployment: cPanel administration, DNS configuration
+    \item Network infrastructure: VLAN segmentation, Cisco IOS CLI, switch administration
+    \item Security best practices: SQL injection prevention, input validation, OWASP awareness
+\end{itemize}
+
+\subsection{Professional Competencies Developed}
+
+\begin{itemize}
+    \item Client requirement gathering and stakeholder communication
+    \item Agile project management and sprint methodology
+    \item Code review and peer collaboration practices
+    \item Problem-solving methodology and diagnostic thinking
+    \item Technical documentation and knowledge transfer
+\end{itemize}
+
+\section{Future Professional Development Priorities}
+
+\subsection{Technical Areas for Continued Study}
+
+\begin{itemize}
+    \item Advanced JavaScript frameworks (React, Vue.js, Angular)
+    \item Backend framework development (Node.js, Python Django)
+    \item Containerization and orchestration (Docker, Kubernetes)
+    \item Automated testing and CI/CD pipeline implementation
+    \item Advanced network security and firewall administration
+\end{itemize}
+
+\subsection{Professional Development Goals}
+
+\begin{itemize}
+    \item Pursue industry security certifications (CEH, Security+)
+    \item Develop expertise in cloud platform administration (AWS, Azure)
+    \item Build professional portfolio demonstrating full-stack capabilities
+    \item Contribute to open-source web development projects
+    \item Establish professional networking within East African tech community
+\end{itemize}
+
+\newpage
+
+% =========================================================================
+% FINAL REFERENCES
+% =========================================================================
+\begin{thebibliography}{9}
+\bibitem{humuza_profile} 
+Humuza Digital \& Media. (2018). 
+\textit{Company Profile, Vision, Operational Matrix, and Projects Development Infrastructure Specification Manual}. Corporate Headquarters, Kampala, Uganda.
+
+\bibitem{vu_guidelines} 
+Faculty of Science and Technology, Victoria University Uganda. (2026). 
+\textit{General Guidelines for Industrial Training (IT) Internship Report Compilation and Academic Assessment Layouts}. Victoria University Academic Press, Kampala, Uganda.
+
+\bibitem{cisco_systems} 
+Cisco Systems, Inc. (2023). 
+\textit{Cisco Internetwork Operating System (IOS) Configuration Fundamentals and Interface Port Management Command Reference, Release 15M\&T}. Cisco Regulatory Operations, San Jose, CA.
+
+\bibitem{wamp_stack_ref} 
+The WAMP Server Development Group. (2025). 
+\textit{Localized Subsystem Operations, Virtual Port Mapping, and Apache Environment Troubleshooting Guide}. Open-Source Systems Distribution Core Documentation.
+
+\bibitem{fowler_microservices}
+Fowler, M., \& Lewis, J. (2014). Microservices. Retrieved from https://martinfowler.com/articles/microservices.html
+
+\bibitem{marcotte_responsive}
+Marcotte, E. (2010). Responsive Web Design. \textit{A List Apart}, 306.
+
+\bibitem{wcag_guidelines}
+World Wide Web Consortium (W3C). (2021). Web Content Accessibility Guidelines (WCAG) 2.1. Retrieved from https://www.w3.org/WAI/WCAG21/quickref/
+
+\bibitem{google_web_vitals}
+Google. (2020). Core Web Vitals. Retrieved from https://web.dev/vitals/
+
+\bibitem{scrum_guide}
+Sutherland, J., \& Schwaber, K. (2020). The Scrum Guide. Scrum.org.
+
+\end{thebibliography}
+
+\end{document}
