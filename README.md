@@ -1,4 +1,4 @@
-Markdown
+
 # 📄 Internship Report – Humuza Holdings
 
 Repository containing the LaTeX source files and assets for my Software Engineering Internship Report completed at **Humuza Holdings** (May 4, 2026 – July 4, 2026).
